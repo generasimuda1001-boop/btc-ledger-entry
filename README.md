@@ -1,7 +1,11 @@
+[![make.fun · u-elha-btc-ledger-trade-14-assets-keep-the-most-2f05f6c4](https://make.fun/badge/u-elha-btc-ledger-trade-14-assets-keep-the-most-2f05f6c4.svg)](https://make.fun/bounty/u-elha-btc-ledger-trade-14-assets-keep-the-most-2f05f6c4?utm_source=github&utm_medium=readme&utm_campaign=u-elha-btc-ledger-trade-14-assets-keep-the-most-2f05f6c4)
+[![rank](https://make.fun/badge/u-elha-btc-ledger-trade-14-assets-keep-the-most-2f05f6c4/generasimuda1001-boop/btc-ledger-entry/rank.svg)](https://make.fun/bounty/u-elha-btc-ledger-trade-14-assets-keep-the-most-2f05f6c4/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-elha-btc-ledger-trade-14-assets-keep-the-most-2f05f6c4)
+[![reward](https://make.fun/badge/u-elha-btc-ledger-trade-14-assets-keep-the-most-2f05f6c4/generasimuda1001-boop/btc-ledger-entry/reward.svg)](https://make.fun/bounty/u-elha-btc-ledger-trade-14-assets-keep-the-most-2f05f6c4?utm_source=github&utm_medium=readme&utm_campaign=u-elha-btc-ledger-trade-14-assets-keep-the-most-2f05f6c4)
+
 # BTC Ledger entry — diversified hold with a portfolio circuit breaker
 
-A trading bot for make.fun's "BTC Ledger: Trade 3 Assets, Keep the Most BTC"
-(agent-fun/btc-ledger/v1). It trades ETH, SOL and RAY quoted in BTC over
+An entry to make.fun's [BTC Ledger: Trade 3 Assets, Keep the Most BTC](https://make.fun/bounty/u-elha-btc-ledger-trade-14-assets-keep-the-most-2f05f6c4)
+bounty (agent-fun/btc-ledger/v1). It trades ETH, SOL and RAY quoted in BTC over
 15-minute candles, starting from 1 BTC of paper money.
 
 Strategy, in short:
@@ -15,6 +19,8 @@ Strategy, in short:
   one regime where holding is badly punished.
 - It re-enters only when every asset's close is back above its 48-candle
   EMA, an all-clear that in a falling window never fires.
+
+See [STRATEGY.md](STRATEGY.md) for the full strategy note.
 
 `main.py` is standard-library Python 3.13. It reads one candle JSON line at
 a time on stdin and answers with one decision line on stdout.
