@@ -118,6 +118,11 @@ class Bot:
             return HOLD
         self._t = t
         o, cl = int(open_), int(close)
+        if o <= 0 or cl <= 0:
+            # A zero price is a data anomaly, and both the fill arithmetic and the sell sizing divide by
+            # prices: answering hold and skipping the line keeps the bot alive and in lockstep rather
+            # than dying on a division and never answering again.
+            return HOLD
         self._settle(asset, t, o)
         self.latest[asset] = cl
         alpha = 2.0 / (EMA_N + 1)
